@@ -1,0 +1,33 @@
+# OS Guardian - example group configuration.
+# Copy this file per-experiment (e.g. config/two_batch_jobs.yaml) rather
+# than editing it in place, so old configs stay reproducible for the report.
+
+parent_cgroup: os-guardian
+control_interval_seconds: 0.5
+
+groups:
+  - name: web-api
+    role: latency_sensitive
+    weight: 100
+    initial_cpu_quota_us: null   # unlimited to start
+    psi_target_avg10: 5.0        # governor tries to keep pressure under this
+
+  - name: batch-etl
+    role: batch
+    weight: 100
+    initial_cpu_quota_us: null
+    min_cpu_quota_us: 50000      # starvation floor: never throttled below 5% of a core
+
+pid:
+  # Tuned by step-response testing (see docs/ARCHITECTURE.md): with these
+  # group weights and demand levels, gains below ~0.03 take a long time to
+  # cross the point where throttling batch actually starts helping (see
+  # "Why the PID gains are what they are" in the architecture doc).
+  kp: 0.05
+  ki: 0.01
+  kd: 0.02
+
+predictor:
+  window_size: 10
+  forecast_steps: 3
+  trigger_threshold: 8.0

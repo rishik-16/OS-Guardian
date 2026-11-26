@@ -1,0 +1,14 @@
+[
+  {
+    "label": "baseline (no governor)",
+    "p50_ms": 35.2,
+    "p99_ms": 35.76,
+    "max_pressure_avg10": 23.07
+  },
+  {
+    "label": "with governor",
+    "p50_ms": 19.5,
+    "p99_ms": 25.56,
+    "max_pressure_avg10": 12.34
+  }
+]
